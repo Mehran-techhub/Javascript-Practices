@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Here</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #ae7ab76e;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      margin-bottom: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      padding: 20px;
+      color: hsla(0, 0%, 0%, 0.128)0);
+    }
+
+    .header img {
+      width: 70px;
+      height: 70px;
+      margin-right: 25px;
+      border-image:space;
+      border-radius: 50px;
+      height: fit-content;
+    }
+
+    .form-container {
+      background-color: #eae3e3;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .form-container h2 {
+      text-align: center;
+      color: #333333;
+      font-style: italic;
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      color: #555555;
+      margin-bottom: 5px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 10px;
+      font-size: 14px;
+      border: 1px solid #cccccc;
+      border-radius: 5px;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #007BFF;
+      box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+    }
+
+    .error {
+      color: red;
+      font-size: 13px;
+      margin-top: -10px;
+      margin-bottom: 10px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      background-color: #007BFF;
+      color: #ffffff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .success {
+      color: green;
+      font-size: 14px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <img src="store.png" alt="Mehran Store Logo"> 
+    <p>Mehran Accessories</p>
+  </div>
+
+  <div class="form-container">
+    <h2>Login Here</h2>
+    <form onsubmit="return validateForm()">
+      <div class="form-group">
+        <label for="name">Name</label>
+        <input type="text" id="name" placeholder="Enter your name">
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="Enter your email">
+      </div>
+      <div class="form-group">
+        <label for="otp">OTP</label>
+        <input type="text" id="otp" placeholder="Enter your OTP">
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter your password">
+      </div>
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" placeholder="Confirm your password">
+      </div>
+      <p id="error" class="error"></p>
+      <p id="success" class="success"></p>
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    function validateForm() {
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const otp = document.getElementById("otp").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const confirmPassword = document.getElementById("confirmPassword").value.trim();
+      const error = document.getElementById("error");
+      const success = document.getElementById("success");
+
+      // Reset error and success messages
+      error.innerText = "";
+      success.innerText = "";
+
+      // Validate all fields
+      if (name === "" || email === "" || otp === "" || password === "" || confirmPassword === "") {
+        error.innerText = "All fields are required!";
+        return false;
+      }
+
+      // Validate email format
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(email)) {
+        error.innerText = "Please enter a valid email address!";
+        return false;
+      }
+
+      // Validate OTP (numeric and 6 digits)
+      const otpPattern = /^[0-9]{6}$/;
+      if (!otpPattern.test(otp)) {
+        error.innerText = "OTP must be a 6-digit number!";
+        return false;
+      }
+
+      // Validate password match
+      if (password !== confirmPassword) {
+        error.innerText = "Passwords do not match!";
+        return false;
+      }
+
+      // Success message
+      success.innerText = "Login successful!";
+      return true;
+    }
+  </script>
+</body>
+</html>

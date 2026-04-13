@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Character Counter</title>
+</head>
+<body>
+
+  <input type="text" id="inputField" oninput="countCharacters()">
+  <p id="charCount">Characters: 0</p>
+
+  <script>
+    function countCharacters() {
+      let inputField = document.getElementById("inputField");
+      let charCount = document.getElementById("charCount");
+      charCount.innerText = "Characters: " + inputField.value.length;
+    }
+  </script>
+
+</body>
+</html>
+

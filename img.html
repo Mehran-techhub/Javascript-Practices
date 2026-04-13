@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Change Image</title>
+</head>
+<body>
+
+  <img id="myImage" src="PXL_20240213_054833970.jpg" alt="Image 1" width="300" height="200"> 
+  <button onclick="changeImage()">Change Image</button>
+
+  <script>
+    function changeImage() {
+      const image = document.getElementById("myImage");
+
+      // Array of image sources
+      const images = [
+        "PXL_20240213_054833970.jpg",
+        "PXL_20240213_062127301.PORTRAIT.jpg",
+        "Mehran_amjad.jpg"
+      ];
+
+      // Get the current image source and find the next one in the array
+      const currentSrc = image.src.split("/").pop(); // Get the filename only
+      const currentIndex = images.indexOf(currentSrc);
+      const nextIndex = (currentIndex + 1) % images.length;
+
+      // Update the image source to the next one
+      image.src = images[nextIndex];
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Change Background Color</title>
+  <style>
+    #circle {
+      width: 150px;
+      height: 100px;
+      border: radius 50%;
+      background-color: aqua;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="circle"></div> 
+  <button onclick="changeColor()">Change Color</button>
+
+  <script>
+    function changeColor() {
+      let circle= document.getElementById("circle");
+      let colors = ["red", "blue", "yellow", "green"]; 
+      let randomIndex = Math.floor(Math.random() * colors.length); 
+      circle.style.backgroundColor = colors[randomIndex];
+    }
+  </script>
+
+</body>
+</html>

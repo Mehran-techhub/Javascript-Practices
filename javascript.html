@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Toggle Visibility Example</title>
+  <style>
+    #text {
+      width: 200px;
+      border: 1px solid black;
+      padding: 10px;
+      margin: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <p id="text">This is some text that can be hidden.</p>
+  <button onclick="toggleVisibility()">Toggle Visibility</button>
+
+  <script>
+    function toggleVisibility() {
+      let text = document.getElementById("text");
+      if (text.style.display === "none") {
+        text.style.display = "block";
+        // Change button text to Hide
+        document.getElementById("toggleButton").innerText = "Hide";
+      } else {
+        text.style.display = "none";
+        // Change button text to Show
+        document.getElementById("toggleButton").innerText = "Show";
+      }
+    }
+  </script>
+
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add List Item</title>
+</head>
+<body>
+
+  <ul id="list">
+    <li>Item 1</li>
+    <li>Item 2</li>
+  </ul>
+
+  <input type="text" id="newItemInput" placeholder="Enter new item">
+  <button onclick="addItem()">Add Item</button>
+
+  <script>
+    function addItem() {
+      let list = document.getElementById("list");
+      let newItemInput = document.getElementById("newItemInput");
+      let newItem = document.createElement("li");
+      newItem.innerText = newItemInput.value; 
+      list.appendChild(newItem);
+      newItemInput.value = ""; // Clear the input field
+    }
+  </script>
+
+</body>
+</html>
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Remove List Item</title>
+</head>
+<body>
+
+  <ul id="list">
+    <li>Item 1</li>
+    <li>Item 2</li>
+    <li>Item 3</li>
+  </ul>
+
+  <button onclick="removeItem()">Remove Last Item</button>
+
+  <script>
+    function removeItem() {
+      let list = document.getElementById("list");
+      if (list.hasChildNodes()) { 
+        list.removeChild(list.lastElementChild); 
+      } else {
+        alert("List is empty!"); 
+      }
+    }
+  </script>
+
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Character Counter</title>
+</head>
+<body>
+
+  <input type="text" id="inputField" oninput="countCharacters()">
+  <p id="charCount">Characters: 0</p>
+
+  <script>
+    function countCharacters() {
+      let inputField = document.getElementById("inputField");
+      let charCount = document.getElementById("charCount");
+      charCount.innerText = "Characters: " + inputField.value.length;
+    }
+  </script>
+
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Change Image</title>
+</head>
+<body>
+
+  <img id="myImage" src="PXL_20240213_054833970.jpg" alt="Image 1"> 
+  <button onclick="changeImage()">Change Image</button>
+
+  <script>
+    function changeImage() {
+      let image = document.getElementById("myImage");
+
+      if (image.src.includes("PXL_20240213_054833970.jpg")) {
+        image.src = "PXL_20240213_062127301.PORTRAIT.jpg";
+      } else if (image.src.includes("PXL_20240213_062127301.PORTRAIT.jpg")) {
+        image.src = "Mehran amjad.jpg";
+      } else if (image.src.includes("Mehran amjad.jpg")) {
+        image.src = "PXL_20240213_054833970.jpg"; 
+      } 
+    }
+  </script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+Highlight All Paragraphs
+Write a program to highlight all paragraphs with a yellow background when a button is 
+clicked.
+HTML:
+<p>This is paragraph 1.</p>
+<p>This is paragraph 2.</p>
+<p>This is paragraph 3.</p>
+<button onclick="highlightParagraphs()">Highlight Paragraphs</button>
+JavaScript:
+function highlightParagraphs() {
+ let paragraphs = document.querySelectorAll("p");
+ paragraphs.forEach((p) => {
+ p.style.backgroundColor = "yellow";
+ });
+}

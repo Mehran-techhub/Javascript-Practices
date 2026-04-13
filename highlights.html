@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Highlight Paragraphs</title>
+</head>
+<body>
+
+  <p>My name is Mehran Amjad.</p>
+  <p>My father name is Amjad Shad.</p>
+  <p>I am from lahore.</p>
+  <button onclick="highlightParagraphs()">Highlight Paragraphs</button>
+
+  <script>
+    function highlightParagraphs() {
+      // Get all paragraphs using querySelectorAll
+      const paragraphs = document.querySelectorAll("p");
+
+      // Loop through each paragraph and set its background color to yellow
+      paragraphs.forEach((paragraph) => {
+        paragraph.style.backgroundColor = "yellow";
+      });
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Toggle Visibility Example</title>
+</head>
+<body>
+
+  <p id="text">This is some text that can be hidden.</p>
+  <button onclick="toggleVisibility()">Show/Hide</button>
+
+  <script>
+    function toggleVisibility() {
+      let text = document.getElementById("text");
+      if (text.style.display === "none") {
+        text.style.display = "block";
+      } else {
+        text.style.display = "none";
+      }
+    }
+  </script>
+
+</body>
+</html>

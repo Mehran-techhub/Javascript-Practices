@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Toggle Visibility Example</title>
+  <style>
+    #text {
+      width: 200px;
+      border: 1px solid black;
+      padding: 10px;
+      margin: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <p id="text">This is some text that can be hidden.</p>
+  <button onclick="toggleVisibility()">Toggle Visibility</button>
+
+  <script>
+    function toggleVisibility() {
+      let text = document.getElementById("text");
+      if (text.style.display === "none") {
+        text.style.display = "block";
+        // Change button text to Hide
+        document.getElementById("toggleButton").innerText = "Hide";
+      } else {
+        text.style.display = "none";
+        // Change button text to Show
+        document.getElementById("toggleButton").innerText = "Show";
+      }
+    }
+  </script>
+
+</body>
+</html>
+
+---------------------------------------------------------------
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add List Item</title>
+</head>
+<body>
+
+  <ul id="list">
+    <li>Item 1</li>
+    <li>Item 2</li>
+  </ul>
+
+  <input type="text" id="newItemInput" placeholder="Enter new item">
+  <button onclick="addItem()">Add Item</button>
+
+  <script>
+    function addItem() {
+      let list = document.getElementById("list");
+      let newItemInput = document.getElementById("newItemInput");
+      let newItem = document.createElement("li");
+      newItem.innerText = newItemInput.value; 
+      list.appendChild(newItem);
+      newItemInput.value = ""; // Clear the input field
+    }
+  </script>
+
+</body>
+</html>

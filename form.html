@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Form with Validation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #15808e; /* Light Grey background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            padding: 0;
+            background-image: url("14.jpeg"); /* Background image */
+            background-size: cover;
+        }
+
+        .login-container {
+            background-color: rgba(147, 39, 183, 0.7); /* Darker background */
+            width: 360px;
+            height: 460px;
+            margin: 0;
+            padding: 35px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            box-sizing: border-box;
+            transform: translate(-50% , -50%);
+            border-radius: 10px; /* Rounded corners */
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #fff; /* White text color */
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+            width: 100%;
+            margin-bottom: 20px;
+            color: #fff; /* White text color */
+            font-weight: bold;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #fff; /* White text color */
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background-color: #f0f0f0; /* Light background for input fields */
+            color: #333; /* Darker text color for input fields */
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+
+        .error {
+            color: #ff0000; /* Red error messages */
+            font-size: 0.9em;
+            display: none;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 10px;
+            background-color: #009688; /* Teal color */
+            border: none;
+            color: white;
+            font-size: 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: 'Open Sans', sans-serif; /* Using a modern font */
+        }
+
+        .submit-btn:hover {
+            background-color: #008cba;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .image {
+            width: 100px;
+            height: 100px;
+            position: absolute;
+            top: -70px;
+            left: calc(50% - 50px);
+            border-radius: 60px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <h2>Login Here </h2>
+        <form id="loginForm">
+            <img class="image" src="18.png">
+            <div class="input-group">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name">
+                <span class="error" id="nameError">Name must contain only letters and cannot be empty</span>
+            </div>
+            <div class="input-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email">
+                <span class="error" id="emailError">Please enter a valid email</span>
+            </div>
+            <div class="input-group">
+                <label for="dob">Date of Birth:</label>
+                <input type="date" id="dob" name="dob">
+                <span class="error" id="dobError">Please enter your Date of Birth</span>
+            </div>
+            <div class="input-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password">
+                <span class="error" id="passwordError">Password must be at least 8 characters, include an uppercase letter, a number, and a special character</span>
+            </div>
+            <button type="submit" class="submit-btn">Login</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      let isValid = true;
+
+      document.getElementById('nameError').style.display = 'none';
+      document.getElementById('emailError').style.display = 'none';
+      document.getElementById('dobError').style.display = 'none';
+      document.getElementById('passwordError').style.display = 'none';
+
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const dob = document.getElementById('dob').value;
+      const password = document.getElementById('password').value;
+
+      if (!/^[A-Za-z]+$/.test(name)) {
+        document.getElementById('nameError').style.display = 'block';
+        isValid = false;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        document.getElementById('emailError').style.display = 'block';
+        isValid = false;
+      }
+
+      if (dob === '') {
+        document.getElementById('dobError').style.display = 'block';
+        isValid = false;
+      }
+
+      const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+      if (!passwordPattern.test(password)) {
+        document.getElementById('passwordError').style.display = 'block';
+        isValid = false;
+      }
+
+      if (isValid) {
+        alert('Login successful');
+      }
+    });
+  </script>
+
+</body>
+</html>

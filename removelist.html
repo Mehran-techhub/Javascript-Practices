@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Remove List Item</title>
+</head>
+<body>
+
+  <ul id="list">
+    <li>Item 1</li>
+    <li>Item 2</li>
+    <li>Item 3</li>
+  </ul>
+
+  <button onclick="removeItem()">Remove Last Item</button>
+
+  <script>
+    function removeItem() {
+      let list = document.getElementById("list");
+      if (list.hasChildNodes()) { 
+        list.removeChild(list.lastElementChild); 
+      } else {
+        alert("List is empty!"); 
+      }
+    }
+  </script>
+
+</body>
+</html>
